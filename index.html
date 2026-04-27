@@ -1,0 +1,1672 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>コトバカード — Kartu Kosakata Bahasa Jepang</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@300;400;700;900&family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════
+   DESIGN SYSTEM — Washi Paper meets Digital
+   Palette: Sumi ink, Washi cream, Vermillion,
+            Indigo deep, Gold leaf
+═══════════════════════════════════════════ */
+:root {
+  --sumi:     #1C1C1E;
+  --sumi-mid: #2D2D30;
+  --washi:    #F7F3EC;
+  --washi-2:  #EDE8DF;
+  --vermil:   #C0392B;
+  --vermil-lt:#E74C3C;
+  --indigo:   #1B3A5C;
+  --indigo-lt:#2471A3;
+  --gold:     #B7860B;
+  --gold-lt:  #D4AC0D;
+  --moss:     #2D6A4F;
+  --moss-lt:  #3A9968;
+  --shadow-sm: 0 2px 8px rgba(28,28,30,.08);
+  --shadow-md: 0 6px 24px rgba(28,28,30,.12);
+  --shadow-lg: 0 16px 48px rgba(28,28,30,.18);
+  --r-sm: 8px;
+  --r-md: 14px;
+  --r-lg: 20px;
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Noto Sans JP', sans-serif;
+  background: var(--washi);
+  color: var(--sumi);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── PAGE VIEWS ── */
+.page { display: none; }
+.page.active { display: block; }
+
+/* ═══════════════════
+   HEADER
+═══════════════════ */
+.site-header {
+  background: var(--sumi);
+  color: var(--washi);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 3px solid var(--vermil);
+}
+.header-inner {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: .8rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+.logo-kanji {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1.7rem;
+  line-height: 1;
+  color: var(--gold-lt);
+  letter-spacing: -.02em;
+}
+.logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+.logo-text strong {
+  font-family: 'Zen Kaku Gothic New', sans-serif;
+  font-size: .95rem;
+  font-weight: 700;
+  letter-spacing: .05em;
+}
+.logo-text span {
+  font-size: .65rem;
+  opacity: .6;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  font-family: 'JetBrains Mono', monospace;
+}
+.header-tema {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .72rem;
+  color: var(--gold-lt);
+  opacity: .8;
+  letter-spacing: .08em;
+  text-align: right;
+}
+
+/* ═══════════════════
+   HOME / TEMA SELECTOR
+═══════════════════ */
+.home-hero {
+  background: var(--sumi);
+  color: var(--washi);
+  padding: 3.5rem 1.5rem 2.5rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.home-hero::before {
+  content: '語';
+  position: absolute;
+  font-family: 'Noto Serif JP', serif;
+  font-size: 22rem;
+  right: -4rem;
+  top: -5rem;
+  opacity: .04;
+  line-height: 1;
+  pointer-events: none;
+}
+.home-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    -45deg,
+    transparent 0, transparent 28px,
+    rgba(192,57,43,.04) 28px, rgba(192,57,43,.04) 30px
+  );
+}
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  border: 1px solid rgba(183,134,11,.4);
+  color: var(--gold-lt);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .68rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  padding: .28rem .8rem;
+  border-radius: 2rem;
+  margin-bottom: 1.2rem;
+  position: relative;
+  z-index: 1;
+}
+.hero-title {
+  font-family: 'Noto Serif JP', serif;
+  font-size: clamp(2rem, 6vw, 3.2rem);
+  font-weight: 700;
+  letter-spacing: .04em;
+  position: relative;
+  z-index: 1;
+  line-height: 1.2;
+}
+.hero-title em { color: var(--vermil-lt); font-style: normal; }
+.hero-sub {
+  margin-top: .7rem;
+  opacity: .65;
+  font-size: .9rem;
+  letter-spacing: .04em;
+  position: relative;
+  z-index: 1;
+  line-height: 1.7;
+}
+
+.tema-section {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem;
+}
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .7rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--vermil);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+.section-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--vermil);
+  opacity: .25;
+}
+
+.tema-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+}
+.tema-card {
+  background: #fff;
+  border: 1.5px solid var(--washi-2);
+  border-radius: var(--r-md);
+  padding: 1.4rem;
+  cursor: pointer;
+  transition: all .2s ease;
+  position: relative;
+  overflow: hidden;
+}
+.tema-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 4px; height: 100%;
+  background: var(--tema-color, var(--vermil));
+  border-radius: 4px 0 0 4px;
+}
+.tema-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--tema-color, var(--vermil));
+}
+.tema-icon {
+  font-size: 2rem;
+  margin-bottom: .6rem;
+  display: block;
+}
+.tema-jp {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1.3rem;
+  font-weight: 600;
+  display: block;
+  margin-bottom: .2rem;
+}
+.tema-id {
+  font-size: .8rem;
+  color: #777;
+  margin-bottom: .6rem;
+  display: block;
+}
+.tema-count {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .7rem;
+  color: var(--tema-color, var(--vermil));
+  display: flex;
+  align-items: center;
+  gap: .3rem;
+}
+
+/* ═══════════════════
+   DETAIL KOTOBA PAGE
+═══════════════════ */
+#page-detail {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 2rem 1.2rem 4rem;
+}
+
+/* breadcrumb */
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .72rem;
+  color: #888;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+.breadcrumb a {
+  color: var(--indigo-lt);
+  text-decoration: none;
+  cursor: pointer;
+}
+.breadcrumb a:hover { text-decoration: underline; }
+.breadcrumb-sep { opacity: .4; }
+
+/* word nav strip */
+.word-nav-strip {
+  display: flex;
+  gap: .4rem;
+  overflow-x: auto;
+  margin-bottom: 1.5rem;
+  padding-bottom: .4rem;
+  scrollbar-width: thin;
+}
+.word-nav-pill {
+  flex-shrink: 0;
+  padding: .35rem .75rem;
+  border-radius: 2rem;
+  border: 1.5px solid var(--washi-2);
+  background: #fff;
+  font-family: 'Noto Serif JP', serif;
+  font-size: .85rem;
+  cursor: pointer;
+  transition: all .15s;
+  white-space: nowrap;
+}
+.word-nav-pill:hover { border-color: var(--vermil); color: var(--vermil); }
+.word-nav-pill.active {
+  background: var(--sumi);
+  border-color: var(--sumi);
+  color: var(--washi);
+}
+
+/* ── KANJI HERO CARD ── */
+.kanji-hero {
+  background: var(--sumi);
+  border-radius: var(--r-lg);
+  padding: 2rem;
+  color: var(--washi);
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 1.2rem;
+}
+.kanji-hero::after {
+  content: attr(data-bg);
+  position: absolute;
+  right: -1rem;
+  bottom: -2rem;
+  font-family: 'Noto Serif JP', serif;
+  font-size: 10rem;
+  opacity: .06;
+  line-height: 1;
+  pointer-events: none;
+}
+.kanji-hero-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.kanji-main-block {}
+.kanji-display {
+  font-family: 'Noto Serif JP', serif;
+  font-size: clamp(3.5rem, 10vw, 5rem);
+  line-height: 1;
+  font-weight: 600;
+  margin-bottom: .4rem;
+  letter-spacing: -.02em;
+}
+.kanji-furigana {
+  font-size: 1.3rem;
+  color: var(--gold-lt);
+  font-weight: 400;
+  margin-bottom: .25rem;
+  font-family: 'Noto Sans JP', sans-serif;
+}
+.kanji-romaji {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .82rem;
+  opacity: .55;
+  letter-spacing: .08em;
+}
+.kanji-meaning {
+  margin-top: 1.2rem;
+  border-top: 1px solid rgba(247,243,236,.12);
+  padding-top: 1rem;
+  display: flex;
+  align-items: baseline;
+  gap: .8rem;
+  flex-wrap: wrap;
+}
+.meaning-id-text {
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+.meaning-desc {
+  font-size: .85rem;
+  opacity: .6;
+  line-height: 1.5;
+}
+
+.kanji-tags {
+  display: flex;
+  gap: .5rem;
+  flex-wrap: wrap;
+  margin-top: .8rem;
+}
+.tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .65rem;
+  letter-spacing: .06em;
+  padding: .2rem .6rem;
+  border-radius: 2rem;
+  font-weight: 500;
+}
+.tag-jlpt  { background: rgba(192,57,43,.2);  color: #ff8f84; border: 1px solid rgba(192,57,43,.3); }
+.tag-hinshi { background: rgba(36,113,163,.2); color: #7ec8f0; border: 1px solid rgba(36,113,163,.3); }
+.tag-tema  { background: rgba(183,134,11,.2);  color: var(--gold-lt); border: 1px solid rgba(183,134,11,.3); }
+
+/* audio button */
+.btn-audio {
+  background: var(--vermil);
+  border: none;
+  border-radius: 50%;
+  width: 60px; height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  box-shadow: 0 4px 16px rgba(192,57,43,.4);
+  transition: transform .15s, box-shadow .15s;
+  position: relative;
+}
+.btn-audio:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 24px rgba(192,57,43,.55);
+}
+.btn-audio:active { transform: scale(.93); }
+.btn-audio svg { width: 24px; height: 24px; fill: #fff; }
+.audio-ripple {
+  position: absolute; inset: -4px;
+  border-radius: 50%;
+  border: 2px solid var(--vermil);
+  animation: ripple 2s ease-out infinite;
+  opacity: 0;
+}
+@keyframes ripple {
+  0% { opacity: .7; transform: scale(.85); }
+  100% { opacity: 0; transform: scale(1.45); }
+}
+
+/* ── HATSUON ── */
+.hatsuon-card {
+  background: #fff;
+  border-radius: var(--r-md);
+  border: 1.5px solid var(--washi-2);
+  padding: 1.5rem;
+  margin-bottom: 1.2rem;
+}
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  margin-bottom: 1.1rem;
+}
+.card-icon {
+  width: 32px; height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+.card-title {
+  font-size: .88rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+.card-sub {
+  font-size: .72rem;
+  color: #888;
+  margin-top: .05rem;
+}
+
+.mora-row {
+  display: flex;
+  gap: .6rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+  align-items: flex-end;
+}
+.mora-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .3rem;
+}
+.mora-box {
+  width: 48px; height: 48px;
+  border-radius: var(--r-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1.35rem;
+  font-weight: 600;
+  border: 2px solid transparent;
+  transition: all .2s;
+}
+.mora-box.high {
+  background: rgba(192,57,43,.1);
+  border-color: var(--vermil);
+  color: var(--vermil);
+}
+.mora-box.low {
+  background: rgba(45,106,79,.08);
+  border-color: var(--moss);
+  color: var(--moss);
+}
+.mora-arrow {
+  font-size: .65rem;
+  font-weight: 700;
+  font-family: 'JetBrains Mono', monospace;
+}
+.mora-arrow.high { color: var(--vermil); }
+.mora-arrow.low  { color: var(--moss); }
+
+.pitch-legend {
+  display: flex;
+  gap: .8rem;
+  flex-wrap: wrap;
+  font-size: .72rem;
+  margin-bottom: .8rem;
+}
+.legend-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: .3rem;
+}
+.pitch-type-badge {
+  display: inline-block;
+  background: var(--indigo);
+  color: #fff;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .68rem;
+  padding: .2rem .6rem;
+  border-radius: 2rem;
+  margin-bottom: .5rem;
+  letter-spacing: .04em;
+}
+.pitch-desc {
+  font-size: .84rem;
+  line-height: 1.75;
+  color: #444;
+}
+
+/* ── CONTOH KALIMAT ── */
+.kalimat-list {
+  display: flex;
+  flex-direction: column;
+  gap: .8rem;
+  margin-bottom: 1.2rem;
+}
+.kalimat-card {
+  background: #fff;
+  border-radius: var(--r-md);
+  border: 1.5px solid var(--washi-2);
+  padding: 1.2rem 1.4rem;
+  border-left: 4px solid var(--indigo);
+  transition: transform .15s, box-shadow .15s;
+}
+.kalimat-card:hover {
+  transform: translateX(3px);
+  box-shadow: var(--shadow-sm);
+}
+.kalimat-jp {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1.1rem;
+  line-height: 1.9;
+  margin-bottom: .35rem;
+}
+.kalimat-jp .hl { color: var(--vermil); font-weight: 700; }
+.kalimat-romaji {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .75rem;
+  color: #999;
+  margin-bottom: .3rem;
+  line-height: 1.6;
+}
+.kalimat-id {
+  font-size: .88rem;
+  color: #555;
+  line-height: 1.6;
+}
+
+/* ── BUNPOU ── */
+.bunpou-wrap {
+  background: var(--indigo);
+  border-radius: var(--r-lg);
+  padding: 1.8rem;
+  margin-bottom: 1.2rem;
+  color: var(--washi);
+}
+.bunpou-wrap .card-title { color: var(--washi); }
+.bunpou-wrap .card-sub   { color: rgba(247,243,236,.55); }
+.bunpou-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: .9rem;
+  margin-top: 1rem;
+}
+.bunpou-item {
+  background: rgba(255,255,255,.07);
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: var(--r-sm);
+  padding: 1rem;
+}
+.bp-pattern {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .82rem;
+  color: var(--gold-lt);
+  margin-bottom: .4rem;
+  letter-spacing: .04em;
+}
+.bp-exp {
+  font-size: .8rem;
+  opacity: .75;
+  line-height: 1.65;
+  margin-bottom: .6rem;
+}
+.bp-ex-jp {
+  font-family: 'Noto Serif JP', serif;
+  font-size: .88rem;
+  color: #9ED5FF;
+  line-height: 1.7;
+}
+.bp-ex-id {
+  font-size: .72rem;
+  opacity: .55;
+  margin-top: .2rem;
+  line-height: 1.5;
+}
+
+/* ── GAME BANNER ── */
+.game-banner {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 1.5rem;
+  background: linear-gradient(135deg, var(--moss), #1B4D36);
+  border-radius: var(--r-lg);
+  padding: 1.8rem;
+  cursor: pointer;
+  text-decoration: none;
+  color: var(--washi);
+  transition: transform .2s, box-shadow .2s;
+  box-shadow: 0 6px 24px rgba(45,106,79,.35);
+  margin-bottom: 1.2rem;
+}
+.game-banner:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 36px rgba(45,106,79,.45);
+}
+.game-banner h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: .3rem;
+}
+.game-banner p {
+  font-size: .82rem;
+  opacity: .78;
+  line-height: 1.6;
+}
+.game-banner-img {
+  width: 90px; height: 90px;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 2px solid rgba(255,255,255,.2);
+  background: rgba(255,255,255,.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.8rem;
+}
+
+/* card nav */
+.card-nav-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.2rem 0 0;
+  border-top: 1px solid var(--washi-2);
+}
+.btn-nav {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .55rem 1.3rem;
+  border-radius: 2rem;
+  background: var(--sumi);
+  color: var(--washi);
+  border: none;
+  cursor: pointer;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: .82rem;
+  font-weight: 500;
+  transition: background .15s;
+}
+.btn-nav:hover { background: var(--vermil); }
+.btn-nav:disabled { opacity: .35; cursor: default; }
+.btn-nav:disabled:hover { background: var(--sumi); }
+.nav-dots {
+  display: flex;
+  gap: .35rem;
+  align-items: center;
+}
+.nav-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--washi-2);
+  cursor: pointer;
+  transition: background .15s, transform .15s;
+  border: 1.5px solid #ccc;
+}
+.nav-dot.active {
+  background: var(--vermil);
+  border-color: var(--vermil);
+  transform: scale(1.4);
+}
+
+/* ═══════════════════
+   GAME PAGE
+═══════════════════ */
+#page-game {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 2rem 1.2rem 4rem;
+}
+.game-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.8rem;
+}
+.btn-back {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .45rem 1rem;
+  border-radius: 2rem;
+  background: #fff;
+  color: var(--sumi);
+  border: 1.5px solid var(--washi-2);
+  cursor: pointer;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: .8rem;
+  font-weight: 500;
+  transition: all .15s;
+}
+.btn-back:hover { border-color: var(--sumi); }
+.game-score-display {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .78rem;
+  color: #888;
+}
+
+.game-card {
+  background: #fff;
+  border-radius: var(--r-lg);
+  border: 1.5px solid var(--washi-2);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+.game-card-header {
+  background: var(--sumi);
+  color: var(--washi);
+  padding: 1.4rem 1.8rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.game-target-kanji {
+  font-family: 'Noto Serif JP', serif;
+  font-size: 2.5rem;
+  font-weight: 600;
+  line-height: 1;
+}
+.game-target-info {
+  display: flex;
+  flex-direction: column;
+  gap: .2rem;
+}
+.game-target-kana {
+  font-size: .95rem;
+  color: var(--gold-lt);
+}
+.game-target-meaning {
+  font-size: .8rem;
+  opacity: .6;
+}
+
+.game-body {
+  padding: 1.5rem 1.8rem;
+}
+.game-instruction {
+  font-size: .85rem;
+  color: #555;
+  margin-bottom: 1rem;
+  line-height: 1.6;
+  padding: .8rem 1rem;
+  background: var(--washi);
+  border-radius: var(--r-sm);
+  border-left: 3px solid var(--moss);
+}
+.game-bunpou-ref {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .78rem;
+  color: var(--indigo);
+  background: rgba(27,58,92,.07);
+  border: 1px solid rgba(27,58,92,.15);
+  border-radius: var(--r-sm);
+  padding: .7rem 1rem;
+  margin-bottom: 1.2rem;
+  line-height: 1.7;
+}
+
+/* answer slot */
+.answer-slot {
+  min-height: 58px;
+  border: 2px dashed #ccc;
+  border-radius: var(--r-sm);
+  padding: .7rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  align-items: center;
+  margin-bottom: 1rem;
+  transition: border-color .2s, background .2s;
+  background: var(--washi);
+  position: relative;
+}
+.answer-slot.has-tokens {
+  border-style: solid;
+  border-color: var(--indigo-lt);
+  background: rgba(36,113,163,.04);
+}
+.answer-slot .slot-placeholder {
+  position: absolute;
+  color: #bbb;
+  font-size: .82rem;
+  pointer-events: none;
+}
+.answer-slot.correct { border-color: var(--moss); background: rgba(45,106,79,.06); }
+.answer-slot.wrong   { border-color: var(--vermil); background: rgba(192,57,43,.05); }
+
+/* token chips */
+.token-pool {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+  margin-bottom: 1.3rem;
+  min-height: 42px;
+}
+.token-chip {
+  padding: .38rem .8rem;
+  border-radius: var(--r-sm);
+  font-family: 'Noto Serif JP', serif;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all .15s;
+  user-select: none;
+  border: 1.5px solid #ccc;
+  background: #fff;
+  color: var(--sumi);
+}
+.token-chip:hover { border-color: var(--indigo-lt); color: var(--indigo); transform: translateY(-1px); }
+.token-chip.used {
+  background: var(--washi-2);
+  color: #bbb;
+  border-color: transparent;
+  cursor: default;
+  pointer-events: none;
+}
+.token-chip.in-slot {
+  background: var(--sumi);
+  color: var(--washi);
+  border-color: var(--sumi);
+  cursor: pointer;
+}
+.token-chip.in-slot:hover { background: var(--vermil); border-color: var(--vermil); }
+
+/* game controls */
+.game-controls {
+  display: flex;
+  gap: .6rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+.btn-game {
+  padding: .5rem 1.2rem;
+  border-radius: 2rem;
+  border: none;
+  cursor: pointer;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: .82rem;
+  font-weight: 500;
+  transition: all .15s;
+}
+.btn-check { background: var(--indigo); color: #fff; }
+.btn-check:hover { background: var(--indigo-lt); }
+.btn-reset { background: var(--washi-2); color: var(--sumi); }
+.btn-reset:hover { background: #ddd; }
+.btn-hint  { background: rgba(183,134,11,.1); color: var(--gold); border: 1px solid rgba(183,134,11,.2); }
+.btn-hint:hover { background: rgba(183,134,11,.2); }
+.btn-next  { background: var(--moss); color: #fff; }
+.btn-next:hover { background: var(--moss-lt); }
+
+.game-feedback {
+  border-radius: var(--r-sm);
+  padding: .9rem 1.1rem;
+  font-size: .85rem;
+  line-height: 1.7;
+  display: none;
+  margin-top: .5rem;
+}
+.game-feedback.correct-fb { background: rgba(45,106,79,.08); border: 1.5px solid var(--moss); color: var(--moss); display: block; }
+.game-feedback.wrong-fb   { background: rgba(192,57,43,.07); border: 1.5px solid var(--vermil); color: var(--vermil); display: block; }
+.game-feedback.hint-fb    { background: rgba(183,134,11,.08); border: 1.5px solid var(--gold); color: var(--gold); display: block; }
+
+.game-score-bar {
+  display: flex;
+  gap: .6rem;
+  flex-wrap: wrap;
+  padding-top: 1rem;
+  border-top: 1px solid var(--washi-2);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .78rem;
+  color: #888;
+}
+.score-item { display: flex; align-items: center; gap: .3rem; }
+.score-dot-correct { width: 8px; height: 8px; border-radius: 50%; background: var(--moss); }
+.score-dot-wrong   { width: 8px; height: 8px; border-radius: 50%; background: var(--vermil); }
+
+/* ═══════════════
+   ANIMATIONS
+═══════════════ */
+.fade-in { animation: fadeUp .35s ease both; }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ═══════════════
+   RESPONSIVE
+═══════════════ */
+@media (max-width: 600px) {
+  .kanji-hero-top { flex-direction: column; }
+  .game-banner { grid-template-columns: 1fr; }
+  .game-banner-img { display: none; }
+  .bunpou-grid { grid-template-columns: 1fr; }
+  .kanji-display { font-size: 3.5rem; }
+  .game-card-header { flex-direction: column; align-items: flex-start; }
+}
+</style>
+</head>
+<body>
+
+<!-- ════════════════ HEADER ════════════════ -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="logo" onclick="showPage('home')">
+      <span class="logo-kanji">語</span>
+      <div class="logo-text">
+        <strong>コトバカード</strong>
+        <span>Kotoba Flashcard</span>
+      </div>
+    </div>
+    <div class="header-tema" id="headerTema"></div>
+  </div>
+</header>
+
+<!-- ════════════════ PAGE: HOME ════════════════ -->
+<div id="page-home" class="page active">
+  <div class="home-hero">
+    <div class="hero-eyebrow">✦ Media Pembelajaran Interaktif</div>
+    <h1 class="hero-title">コトバ<em>カード</em></h1>
+    <p class="hero-sub">Kartu Kosakata Bahasa Jepang • Cara Baca • Hatsuon • Bunpou<br>Tersedia dalam berbagai tema pembelajaran N5</p>
+  </div>
+
+  <section class="tema-section">
+    <div class="section-label">Pilih Tema Pembelajaran</div>
+    <div class="tema-grid" id="temaGrid"></div>
+  </section>
+</div>
+
+<!-- ════════════════ PAGE: DETAIL ════════════════ -->
+<div id="page-detail" class="page"></div>
+
+<!-- ════════════════ PAGE: GAME ════════════════ -->
+<div id="page-game" class="page"></div>
+
+
+<!-- ════════════════════════════════════════
+     DATA & LOGIC
+════════════════════════════════════════ -->
+<script>
+// ════════════════════════════════════════
+//  DATABASE KOTOBA
+// ════════════════════════════════════════
+const DB = {
+  shokuji: {
+    label: "食事", labelId: "Makanan & Minuman",
+    icon: "🍱", color: "#C0392B",
+    words: [
+      {
+        kanji:"食べ物", kana:"たべもの", romaji:"tabemono",
+        meaning:"Makanan", desc:"Segala jenis benda yang dimakan",
+        jlpt:"N5", hinshi:"名詞（Nomina）",
+        hatsuon:{
+          morae:["た","べ","も","の"],
+          pattern:["L","H","L","L"],
+          type:"平板型 (Heiban)",
+          typeEn:"Flat / Heiban",
+          desc:"Dimulai dari nada rendah (低), naik di mora ke-2 (べ), kemudian turun dan tetap rendah hingga akhir. Partikel yang mengikuti juga bernada rendah."
+        },
+        kalimat:[
+          { jp:"この食べ物はとてもおいしいです。", hl:"食べ物",
+            romaji:"Kono tabemono wa totemo oishii desu.",
+            id:"Makanan ini sangat enak." },
+          { jp:"あなたの好きな食べ物は何ですか。", hl:"食べ物",
+            romaji:"Anata no suki na tabemono wa nan desu ka.",
+            id:"Makanan kesukaan kamu apa?" },
+          { jp:"日本の食べ物は体にいいです。", hl:"食べ物",
+            romaji:"Nihon no tabemono wa karada ni ii desu.",
+            id:"Makanan Jepang baik untuk tubuh." }
+        ],
+        bunpou:[
+          { pattern:"〜は〜です", exp:"Kalimat nominal dasar: Subyek + は + Predikat + です", exJp:"この食べ物はおいしいです。", exId:"Makanan ini enak." },
+          { pattern:"〜の〜", exp:"Partikel の menyatakan kepunyaan atau keterangan nomina", exJp:"日本の食べ物", exId:"Makanan (dari/khas) Jepang" },
+          { pattern:"とても〜い/〜です", exp:"Menyatakan 'sangat' — digunakan sebelum adjektiva", exJp:"とてもおいしいです。", exId:"Sangat enak." }
+        ],
+        game:{ tokens:["この","食べ物","は","おいしい","です"], answer:"この食べ物はおいしいです", bpRef:"〜は〜です", meaning:"Makanan ini enak." }
+      },
+      {
+        kanji:"飲み物", kana:"のみもの", romaji:"nomimono",
+        meaning:"Minuman", desc:"Segala jenis cairan yang diminum",
+        jlpt:"N5", hinshi:"名詞（Nomina）",
+        hatsuon:{
+          morae:["の","み","も","の"],
+          pattern:["L","H","L","L"],
+          type:"平板型 (Heiban)",
+          typeEn:"Flat / Heiban",
+          desc:"Nada rendah di mora pertama (の), naik di mora ke-2 (み), lalu turun dan datar rendah. Sama dengan pola 食べ物."
+        },
+        kalimat:[
+          { jp:"飲み物は何にしますか。", hl:"飲み物",
+            romaji:"Nomimono wa nani ni shimasu ka.",
+            id:"Minumannya mau apa?" },
+          { jp:"冷たい飲み物をください。", hl:"飲み物",
+            romaji:"Tsumetai nomimono wo kudasai.",
+            id:"Tolong berikan minuman yang dingin." },
+          { jp:"この飲み物はとても甘いです。", hl:"飲み物",
+            romaji:"Kono nomimono wa totemo amai desu.",
+            id:"Minuman ini sangat manis." }
+        ],
+        bunpou:[
+          { pattern:"〜は何にしますか", exp:"Menanyakan pilihan seseorang — umum dipakai di restoran", exJp:"飲み物は何にしますか。", exId:"Minumannya mau apa?" },
+          { pattern:"〜をください", exp:"Meminta sesuatu secara sopan (di toko/restoran)", exJp:"飲み物をください。", exId:"Tolong berikan minumannya." },
+          { pattern:"〜くて〜 / とても〜", exp:"Menggabungkan dua sifat atau memperkuat sifat", exJp:"冷たくておいしいです。", exId:"Dingin dan enak." }
+        ],
+        game:{ tokens:["冷たい","飲み物","を","ください"], answer:"冷たい飲み物をください", bpRef:"〜をください", meaning:"Tolong berikan minuman dingin." }
+      },
+      {
+        kanji:"朝ご飯", kana:"あさごはん", romaji:"asagohan",
+        meaning:"Sarapan", desc:"Makan pagi; makanan yang dikonsumsi di pagi hari",
+        jlpt:"N5", hinshi:"名詞（Nomina）",
+        hatsuon:{
+          morae:["あ","さ","ご","は","ん"],
+          pattern:["L","H","H","H","H"],
+          type:"平板型 (Heiban)",
+          typeEn:"Flat / Heiban",
+          desc:"Nada rendah hanya di mora pertama (あ), kemudian naik mulai mora ke-2 (さ) dan tetap tinggi sampai akhir. Partikel yang mengikuti juga bernada tinggi."
+        },
+        kalimat:[
+          { jp:"毎朝、朝ご飯を食べます。", hl:"朝ご飯",
+            romaji:"Maiasa, asagohan wo tabemasu.",
+            id:"Setiap pagi, saya makan sarapan." },
+          { jp:"朝ご飯は何を食べましたか。", hl:"朝ご飯",
+            romaji:"Asagohan wa nani wo tabemashita ka.",
+            id:"Tadi sarapan makan apa?" },
+          { jp:"朝ご飯を食べないで学校に行きました。", hl:"朝ご飯",
+            romaji:"Asagohan wo tabenai de gakkou ni ikimashita.",
+            id:"Saya pergi ke sekolah tanpa sarapan." }
+        ],
+        bunpou:[
+          { pattern:"毎〜〜ます", exp:"Rutinitas: 'setiap [waktu], melakukan [kegiatan]'", exJp:"毎朝、朝ご飯を食べます。", exId:"Setiap pagi sarapan." },
+          { pattern:"〜を食べます", exp:"Partikel を sebagai penanda objek langsung verba", exJp:"朝ご飯を食べます。", exId:"Makan sarapan." },
+          { pattern:"〜ないで〜", exp:"Melakukan sesuatu tanpa melakukan hal yang sebelumnya", exJp:"食べないで行きます。", exId:"Pergi tanpa makan." }
+        ],
+        game:{ tokens:["毎朝","朝ご飯","を","食べます"], answer:"毎朝朝ご飯を食べます", bpRef:"毎〜〜ます", meaning:"Setiap pagi saya sarapan." }
+      }
+    ]
+  },
+  nichijou: {
+    label: "日常生活", labelId: "Kehidupan Sehari-hari",
+    icon: "🏡", color: "#1B3A5C",
+    words: [
+      {
+        kanji:"学校", kana:"がっこう", romaji:"gakkou",
+        meaning:"Sekolah", desc:"Tempat belajar formal; institusi pendidikan",
+        jlpt:"N5", hinshi:"名詞（Nomina）",
+        hatsuon:{
+          morae:["が","っ","こ","う"],
+          pattern:["L","H","L","L"],
+          type:"中高型 (Nakadaka)",
+          typeEn:"Middle-High / Nakadaka",
+          desc:"Nada rendah di mora pertama, tinggi di mora ke-2, lalu turun di mora ke-3 dan ke-4. Perlu diperhatikan konsonan rangkap (っ) pada mora ke-2."
+        },
+        kalimat:[
+          { jp:"私は毎日学校に行きます。", hl:"学校",
+            romaji:"Watashi wa mainichi gakkou ni ikimasu.",
+            id:"Saya pergi ke sekolah setiap hari." },
+          { jp:"学校は九時に始まります。", hl:"学校",
+            romaji:"Gakkou wa kuji ni hajimarimasu.",
+            id:"Sekolah dimulai pukul 9." },
+          { jp:"学校の近くにコンビニがあります。", hl:"学校",
+            romaji:"Gakkou no chikaku ni konbini ga arimasu.",
+            id:"Ada minimarket di dekat sekolah." }
+        ],
+        bunpou:[
+          { pattern:"〜に行きます", exp:"Pergi ke suatu tempat; に sebagai penanda tujuan", exJp:"学校に行きます。", exId:"Pergi ke sekolah." },
+          { pattern:"〜は〜時に〜ます", exp:"Menyatakan waktu mulai suatu kegiatan", exJp:"学校は九時に始まります。", exId:"Sekolah mulai pukul 9." },
+          { pattern:"〜の近くに〜があります", exp:"Ada sesuatu di dekat suatu tempat", exJp:"学校の近くにコンビニがあります。", exId:"Ada minimarket dekat sekolah." }
+        ],
+        game:{ tokens:["私","は","毎日","学校","に","行きます"], answer:"私は毎日学校に行きます", bpRef:"〜に行きます", meaning:"Saya pergi ke sekolah setiap hari." }
+      },
+      {
+        kanji:"友達", kana:"ともだち", romaji:"tomodachi",
+        meaning:"Teman", desc:"Orang yang bersahabat dekat; sahabat",
+        jlpt:"N5", hinshi:"名詞（Nomina）",
+        hatsuon:{
+          morae:["と","も","だ","ち"],
+          pattern:["L","H","H","L"],
+          type:"中高型 (Nakadaka)",
+          typeEn:"Middle-High / Nakadaka",
+          desc:"Rendah di mora pertama (と), naik di mora ke-2 (も) dan ke-3 (だ), kemudian turun di mora terakhir (ち). Partikel yang mengikuti bernada rendah."
+        },
+        kalimat:[
+          { jp:"友達と一緒に映画を見ました。", hl:"友達",
+            romaji:"Tomodachi to issho ni eiga wo mimashita.",
+            id:"Saya menonton film bersama teman." },
+          { jp:"友達に誕生日プレゼントをあげました。", hl:"友達",
+            romaji:"Tomodachi ni tanjoubi purezento wo agemashita.",
+            id:"Saya memberikan hadiah ulang tahun kepada teman." },
+          { jp:"新しい友達ができました。", hl:"友達",
+            romaji:"Atarashii tomodachi ga dekimashita.",
+            id:"Saya mendapat teman baru." }
+        ],
+        bunpou:[
+          { pattern:"〜と一緒に〜", exp:"Melakukan sesuatu bersama seseorang; と = bersama", exJp:"友達と一緒に行きます。", exId:"Pergi bersama teman." },
+          { pattern:"〜にあげます", exp:"Memberikan sesuatu kepada orang lain; に = penerima", exJp:"友達にプレゼントをあげます。", exId:"Memberi hadiah kepada teman." },
+          { pattern:"〜ができました", exp:"Sesuatu berhasil terbentuk/terwujud", exJp:"友達ができました。", exId:"Mendapat teman." }
+        ],
+        game:{ tokens:["友達","と","一緒に","映画","を","見ました"], answer:"友達と一緒に映画を見ました", bpRef:"〜と一緒に〜", meaning:"Menonton film bersama teman." }
+      }
+    ]
+  },
+  shizen: {
+    label: "自然", labelId: "Alam & Lingkungan",
+    icon: "🌸", color: "#2D6A4F",
+    words: [
+      {
+        kanji:"空", kana:"そら", romaji:"sora",
+        meaning:"Langit", desc:"Ruang atmosfer di atas permukaan bumi; cakrawala",
+        jlpt:"N5", hinshi:"名詞（Nomina）",
+        hatsuon:{
+          morae:["そ","ら"],
+          pattern:["L","H"],
+          type:"平板型 (Heiban)",
+          typeEn:"Flat / Heiban",
+          desc:"Nada rendah di mora pertama (そ), kemudian naik di mora ke-2 (ら) dan tetap tinggi. Bila diikuti partikel, partikel juga bernada tinggi."
+        },
+        kalimat:[
+          { jp:"今日の空はとてもきれいです。", hl:"空",
+            romaji:"Kyou no sora wa totemo kirei desu.",
+            id:"Langit hari ini sangat indah." },
+          { jp:"青い空を見ると気持ちがいいです。", hl:"空",
+            romaji:"Aoi sora wo miru to kimochi ga ii desu.",
+            id:"Melihat langit biru terasa menyenangkan." },
+          { jp:"空に星がたくさんあります。", hl:"空",
+            romaji:"Sora ni hoshi ga takusan arimasu.",
+            id:"Ada banyak bintang di langit." }
+        ],
+        bunpou:[
+          { pattern:"〜はとても〜です", exp:"Menyatakan kualitas dengan penekanan 'sangat'", exJp:"空はとてもきれいです。", exId:"Langit sangat indah." },
+          { pattern:"〜を見ると〜", exp:"Ketika melihat sesuatu, terjadi sesuatu", exJp:"空を見ると気持ちいいです。", exId:"Saat melihat langit, menyenangkan." },
+          { pattern:"〜にたくさんあります", exp:"Ada banyak sesuatu di suatu tempat", exJp:"空に星がたくさんあります。", exId:"Ada banyak bintang di langit." }
+        ],
+        game:{ tokens:["今日","の","空","は","とても","きれいです"], answer:"今日の空はとてもきれいです", bpRef:"〜はとても〜です", meaning:"Langit hari ini sangat indah." }
+      },
+      {
+        kanji:"花", kana:"はな", romaji:"hana",
+        meaning:"Bunga", desc:"Bagian tumbuhan yang umumnya berwarna-warni dan harum",
+        jlpt:"N5", hinshi:"名詞（Nomina）",
+        hatsuon:{
+          morae:["は","な"],
+          pattern:["L","H"],
+          type:"平板型 (Heiban)",
+          typeEn:"Flat / Heiban",
+          desc:"Nada rendah di mora pertama (は), naik di mora ke-2 (な) dan tetap tinggi. Partikel が/を yang mengikuti juga bernada tinggi."
+        },
+        kalimat:[
+          { jp:"公園に花がたくさん咲いています。", hl:"花",
+            romaji:"Kouen ni hana ga takusan saite imasu.",
+            id:"Banyak bunga mekar di taman." },
+          { jp:"この花の名前は何ですか。", hl:"花",
+            romaji:"Kono hana no namae wa nan desu ka.",
+            id:"Nama bunga ini apa?" },
+          { jp:"友達に花をプレゼントしました。", hl:"花",
+            romaji:"Tomodachi ni hana wo purezento shimashita.",
+            id:"Saya memberikan bunga kepada teman." }
+        ],
+        bunpou:[
+          { pattern:"〜が〜ています", exp:"Menyatakan keadaan yang sedang berlangsung saat ini", exJp:"花が咲いています。", exId:"Bunga sedang mekar." },
+          { pattern:"〜の名前は何ですか", exp:"Menanyakan nama suatu benda atau orang", exJp:"この花の名前は何ですか。", exId:"Nama bunga ini apa?" },
+          { pattern:"〜にプレゼントします", exp:"Memberikan sesuatu sebagai hadiah kepada seseorang", exJp:"友達に花をプレゼントします。", exId:"Memberi teman bunga." }
+        ],
+        game:{ tokens:["公園","に","花","が","たくさん","咲いています"], answer:"公園に花がたくさん咲いています", bpRef:"〜が〜ています", meaning:"Banyak bunga mekar di taman." }
+      }
+    ]
+  }
+};
+
+// ════════════════════════════════════════
+//  STATE
+// ════════════════════════════════════════
+let state = {
+  currentTema: null,
+  currentWordIdx: 0,
+  gameWordIdx: 0,
+  gameFromTema: null,
+  selectedTokenIdx: [],
+  answerTokens: [],
+  gameScore: { correct: 0, wrong: 0 }
+};
+
+// ════════════════════════════════════════
+//  PAGE ROUTING
+// ════════════════════════════════════════
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ════════════════════════════════════════
+//  HOME — BUILD TEMA GRID
+// ════════════════════════════════════════
+function buildHome() {
+  const grid = document.getElementById('temaGrid');
+  grid.innerHTML = '';
+  Object.entries(DB).forEach(([key, tema]) => {
+    const card = document.createElement('div');
+    card.className = 'tema-card';
+    card.style.setProperty('--tema-color', tema.color);
+    card.innerHTML = `
+      <span class="tema-icon">${tema.icon}</span>
+      <span class="tema-jp">${tema.label}</span>
+      <span class="tema-id">${tema.labelId}</span>
+      <span class="tema-count">▸ ${tema.words.length} kotoba tersedia</span>
+    `;
+    card.onclick = () => openTema(key);
+    grid.appendChild(card);
+  });
+}
+
+// ════════════════════════════════════════
+//  OPEN TEMA
+// ════════════════════════════════════════
+function openTema(temaKey) {
+  state.currentTema = temaKey;
+  state.currentWordIdx = 0;
+  renderDetail();
+  showPage('detail');
+}
+
+// ════════════════════════════════════════
+//  RENDER DETAIL PAGE
+// ════════════════════════════════════════
+function renderDetail() {
+  const tema = DB[state.currentTema];
+  const word = tema.words[state.currentWordIdx];
+  const total = tema.words.length;
+  const idx = state.currentWordIdx;
+
+  // update header
+  document.getElementById('headerTema').textContent = `${tema.label} — ${word.kanji}`;
+
+  const page = document.getElementById('page-detail');
+  page.className = 'page active fade-in';
+
+  // breadcrumb
+  const bc = `<div class="breadcrumb">
+    <a onclick="showPage('home')">ホーム</a>
+    <span class="breadcrumb-sep">/</span>
+    <a onclick="openTema('${state.currentTema}')">${tema.label}</a>
+    <span class="breadcrumb-sep">/</span>
+    <span>${word.kanji}</span>
+  </div>`;
+
+  // word nav pills
+  const pills = tema.words.map((w, i) =>
+    `<div class="word-nav-pill${i===idx?' active':''}" onclick="jumpWord(${i})">${w.kanji}</div>`
+  ).join('');
+  const navStrip = `<div class="word-nav-strip">${pills}</div>`;
+
+  // mora display
+  const moraHTML = word.hatsuon.morae.map((m, i) => {
+    const cls = word.hatsuon.pattern[i] === 'H' ? 'high' : 'low';
+    const arrow = word.hatsuon.pattern[i] === 'H' ? '↑' : '↓';
+    return `<div class="mora-unit">
+      <div class="mora-box ${cls}">${m}</div>
+      <div class="mora-arrow ${cls}">${arrow}</div>
+    </div>`;
+  }).join('');
+
+  // kalimat
+  const kalimatHTML = word.kalimat.map((k, i) => {
+    const jpHL = k.jp.replaceAll(k.hl, `<span class="hl">${k.hl}</span>`);
+    return `<div class="kalimat-card" style="border-left-color:${tema.color}">
+      <div class="kalimat-jp">${jpHL}</div>
+      <div class="kalimat-romaji">${k.romaji}</div>
+      <div class="kalimat-id">${k.id}</div>
+    </div>`;
+  }).join('');
+
+  // bunpou
+  const bpHTML = word.bunpou.map(b => `
+    <div class="bunpou-item">
+      <div class="bp-pattern">${b.pattern}</div>
+      <div class="bp-exp">${b.exp}</div>
+      <div class="bp-ex-jp">${b.exJp}</div>
+      <div class="bp-ex-id">${b.exId}</div>
+    </div>
+  `).join('');
+
+  // nav dots
+  const dots = Array.from({length:total}, (_,i) =>
+    `<div class="nav-dot${i===idx?' active':''}" onclick="jumpWord(${i})"></div>`
+  ).join('');
+
+  page.innerHTML = `${bc}${navStrip}
+
+  <!-- KANJI HERO -->
+  <div class="kanji-hero" data-bg="${word.kanji}">
+    <div class="kanji-hero-top">
+      <div class="kanji-main-block">
+        <div class="section-label" style="color:rgba(247,243,236,.5)">— ${tema.icon} ${tema.label}</div>
+        <div class="kanji-display">${word.kanji}</div>
+        <div class="kanji-furigana">${word.kana}</div>
+        <div class="kanji-romaji">${word.romaji}</div>
+        <div class="kanji-meaning">
+          <span class="meaning-id-text">${word.meaning}</span>
+          <span class="meaning-desc">${word.desc}</span>
+        </div>
+        <div class="kanji-tags">
+          <span class="tag tag-jlpt">${word.jlpt}</span>
+          <span class="tag tag-hinshi">${word.hinshi}</span>
+          <span class="tag tag-tema">${tema.labelId}</span>
+        </div>
+      </div>
+      <button class="btn-audio" onclick="speakWord('${word.kana}')" title="Dengarkan pengucapan">
+        <div class="audio-ripple"></div>
+        <svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- HATSUON -->
+  <div class="hatsuon-card">
+    <div class="card-header">
+      <div class="card-icon" style="background:rgba(192,57,43,.1)">🔊</div>
+      <div>
+        <div class="card-title">Hatsuon — 発音</div>
+        <div class="card-sub">Cara pengucapan dan aksen nada (ピッチアクセント)</div>
+      </div>
+    </div>
+    <div class="pitch-legend">
+      <span><span class="legend-dot" style="background:var(--vermil)"></span>Tinggi (高)</span>
+      <span><span class="legend-dot" style="background:var(--moss)"></span>Rendah (低)</span>
+    </div>
+    <div class="mora-row">${moraHTML}</div>
+    <div class="pitch-type-badge">${word.hatsuon.type}</div>
+    <div class="pitch-desc">${word.hatsuon.desc}</div>
+  </div>
+
+  <!-- CONTOH KALIMAT -->
+  <div class="card-header" style="margin-bottom:.8rem">
+    <div class="card-icon" style="background:rgba(27,58,92,.08)">💬</div>
+    <div>
+      <div class="card-title">Contoh Kalimat — 例文</div>
+      <div class="card-sub">Klik tombol 🔊 untuk mendengar pengucapan</div>
+    </div>
+  </div>
+  <div class="kalimat-list">${kalimatHTML}</div>
+
+  <!-- BUNPOU -->
+  <div class="bunpou-wrap">
+    <div class="card-header">
+      <div class="card-icon" style="background:rgba(255,255,255,.12)">📖</div>
+      <div>
+        <div class="card-title">Bunpou Dasar — 文法</div>
+        <div class="card-sub">Pola tata bahasa untuk menyusun kalimat</div>
+      </div>
+    </div>
+    <div class="bunpou-grid">${bpHTML}</div>
+  </div>
+
+  <!-- GAME LINK (dengan gambar klik) -->
+  <div class="game-banner" onclick="openGame('${state.currentTema}', ${idx})">
+    <div>
+      <h3>🎮 Permainan Merangkai Kata</h3>
+      <p>Susun kosakata <strong>${word.kanji}</strong> dan pola bunpou <em>${word.bunpou[0].pattern}</em> menjadi satu kalimat utuh yang benar. Uji pemahamanmu!</p>
+    </div>
+    <div class="game-banner-img">🧩</div>
+  </div>
+
+  <!-- NAVIGATION -->
+  <div class="card-nav-bar">
+    <button class="btn-nav" onclick="navWord(-1)" ${idx===0?'disabled':''}>← Sebelumnya</button>
+    <div style="text-align:center">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:.75rem;color:#888;margin-bottom:.4rem">${idx+1} / ${total}</div>
+      <div class="nav-dots">${dots}</div>
+    </div>
+    <button class="btn-nav" onclick="navWord(1)" ${idx===total-1?'disabled':''}>Berikutnya →</button>
+  </div>`;
+}
+
+function jumpWord(idx) {
+  state.currentWordIdx = idx;
+  renderDetail();
+  document.getElementById('page-detail').scrollIntoView({behavior:'smooth'});
+}
+
+function navWord(dir) {
+  const tema = DB[state.currentTema];
+  const newIdx = Math.max(0, Math.min(tema.words.length-1, state.currentWordIdx+dir));
+  state.currentWordIdx = newIdx;
+  renderDetail();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ════════════════════════════════════════
+//  AUDIO
+// ════════════════════════════════════════
+function speakWord(kana) {
+  if (!window.speechSynthesis) return;
+  const u = new SpeechSynthesisUtterance(kana);
+  u.lang = 'ja-JP';
+  u.rate = 0.82;
+  u.pitch = 1.05;
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(u);
+}
+
+// ════════════════════════════════════════
+//  OPEN GAME
+// ════════════════════════════════════════
+function openGame(temaKey, wordIdx) {
+  state.gameFromTema = temaKey;
+  state.gameWordIdx = wordIdx;
+  state.selectedTokenIdx = [];
+  state.answerTokens = [];
+  state.gameScore = { correct: 0, wrong: 0 };
+  renderGame();
+  showPage('game');
+}
+
+// ════════════════════════════════════════
+//  RENDER GAME
+// ════════════════════════════════════════
+function renderGame() {
+  const tema = DB[state.gameFromTema];
+  const word = tema.words[state.gameWordIdx];
+  const game = word.game;
+  const shuffled = [...game.tokens].sort(() => Math.random() - .5);
+
+  // store shuffled for reference
+  state.shuffledTokens = shuffled;
+  state.answerTokens = [];
+  state.selectedTokenIdx = [];
+
+  const page = document.getElementById('page-game');
+  page.className = 'page active fade-in';
+
+  page.innerHTML = `
+  <div class="game-topbar">
+    <button class="btn-back" onclick="returnFromGame()">← Kembali ke Kartu</button>
+    <div class="game-score-display" id="scoreDisplay">Benar: 0 | Salah: 0</div>
+  </div>
+
+  <div class="game-card">
+    <div class="game-card-header">
+      <div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:.68rem;opacity:.5;letter-spacing:.12em;margin-bottom:.3rem">TARGET KOTOBA</div>
+        <div class="game-target-kanji">${word.kanji}</div>
+      </div>
+      <div class="game-target-info">
+        <span class="game-target-kana">${word.kana} [${word.romaji}]</span>
+        <span class="game-target-meaning">${word.meaning} — ${word.desc}</span>
+        <button class="btn-audio" style="width:44px;height:44px;margin-top:.6rem" onclick="speakWord('${word.kana}')">
+          <div class="audio-ripple"></div>
+          <svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="game-body">
+      <div class="game-instruction">
+        📝 <strong>Petunjuk:</strong> Klik kata-kata di bawah untuk menyusun kalimat yang benar. Klik kata di area jawaban untuk mengembalikannya.
+      </div>
+      <div class="game-bunpou-ref">
+        <strong>Pola yang digunakan:</strong> <span style="color:var(--gold)">${game.bpRef}</span><br>
+        <strong>Tujuan:</strong> ${game.meaning}
+      </div>
+
+      <div style="font-size:.78rem;color:#888;margin-bottom:.4rem;font-family:'JetBrains Mono',monospace;letter-spacing:.06em">AREA JAWABAN ▼</div>
+      <div class="answer-slot" id="answerSlot">
+        <span class="slot-placeholder" id="slotPlaceholder">Klik kata-kata di bawah untuk menyusun kalimat...</span>
+      </div>
+
+      <div style="font-size:.78rem;color:#888;margin-bottom:.4rem;font-family:'JetBrains Mono',monospace;letter-spacing:.06em">KATA-KATA ▼</div>
+      <div class="token-pool" id="tokenPool"></div>
+
+      <div class="game-controls">
+        <button class="btn-game btn-check" onclick="checkAnswer()">✓ Periksa Jawaban</button>
+        <button class="btn-game btn-reset" onclick="resetGame()">↺ Ulangi</button>
+        <button class="btn-game btn-hint" onclick="showHint()">💡 Petunjuk</button>
+      </div>
+      <div class="game-feedback" id="gameFeedback"></div>
+
+      <div class="game-score-bar">
+        <div class="score-item"><div class="score-dot-correct"></div>Benar: <span id="sc">0</span></div>
+        <div class="score-item"><div class="score-dot-wrong"></div>Salah: <span id="sw">0</span></div>
+      </div>
+    </div>
+  </div>`;
+
+  renderTokenPool();
+}
+
+function renderTokenPool() {
+  const pool = document.getElementById('tokenPool');
+  if (!pool) return;
+  pool.innerHTML = state.shuffledTokens.map((t, i) => {
+    const isUsed = state.selectedTokenIdx.includes(i);
+    return `<div class="token-chip${isUsed?' used':''}" data-idx="${i}" onclick="addToken(${i},'${t.replace(/'/g,"\\'")}',this)">${t}</div>`;
+  }).join('');
+}
+
+function renderAnswerSlot() {
+  const slot = document.getElementById('answerSlot');
+  const placeholder = document.getElementById('slotPlaceholder');
+  if (!slot) return;
+
+  if (state.answerTokens.length === 0) {
+    slot.classList.remove('has-tokens','correct','wrong');
+    if (placeholder) placeholder.style.display = 'block';
+    // clear all token chips
+    slot.querySelectorAll('.token-chip.in-slot').forEach(c => c.remove());
+    return;
+  }
+
+  if (placeholder) placeholder.style.display = 'none';
+  slot.classList.add('has-tokens');
+
+  // rebuild slot
+  const chips = state.answerTokens.map((t, i) =>
+    `<div class="token-chip in-slot" onclick="removeToken(${i})">${t.text}</div>`
+  ).join('');
+  // only update chip elements
+  const existingChips = slot.querySelectorAll('.token-chip');
+  existingChips.forEach(c => c.remove());
+  slot.insertAdjacentHTML('beforeend', chips);
+}
+
+function addToken(idx, text, el) {
+  if (state.selectedTokenIdx.includes(idx)) return;
+  state.selectedTokenIdx.push(idx);
+  state.answerTokens.push({ idx, text });
+  el.classList.add('used');
+  renderAnswerSlot();
+  // reset feedback
+  const fb = document.getElementById('gameFeedback');
+  if (fb) { fb.className = 'game-feedback'; fb.textContent = ''; }
+}
+
+function removeToken(answerIdx) {
+  const removed = state.answerTokens[answerIdx];
+  state.answerTokens.splice(answerIdx, 1);
+  state.selectedTokenIdx = state.selectedTokenIdx.filter(i => i !== removed.idx);
+  // re-enable in pool
+  const poolChip = document.querySelector(`[data-idx="${removed.idx}"]`);
+  if (poolChip) poolChip.classList.remove('used');
+  renderAnswerSlot();
+}
+
+function checkAnswer() {
+  const answer = state.answerTokens.map(t => t.text).join('');
+  const tema = DB[state.gameFromTema];
+  const word = tema.words[state.gameWordIdx];
+  const correct = word.game.answer;
+  const fb = document.getElementById('gameFeedback');
+  const slot = document.getElementById('answerSlot');
+
+  if (answer === correct) {
+    state.gameScore.correct++;
+    fb.className = 'game-feedback correct-fb';
+    fb.innerHTML = `✅ <strong>Benar!</strong> Kalimat lengkap: <span style="font-family:'Noto Serif JP',serif;font-size:1.05rem">${correct}。</span><br><span style="font-size:.8rem">${word.game.meaning}</span>`;
+    slot.classList.add('correct');
+  } else {
+    state.gameScore.wrong++;
+    fb.className = 'game-feedback wrong-fb';
+    fb.innerHTML = `❌ <strong>Belum tepat.</strong> Jawabanmu: <em>${answer || '(kosong)'}</em><br>Coba susun kembali atau klik 💡 Petunjuk.`;
+    slot.classList.add('wrong');
+  }
+  updateScore();
+}
+
+function showHint() {
+  const tema = DB[state.gameFromTema];
+  const word = tema.words[state.gameWordIdx];
+  const fb = document.getElementById('gameFeedback');
+  fb.className = 'game-feedback hint-fb';
+  fb.innerHTML = `💡 <strong>Petunjuk:</strong> Urutan yang benar adalah: <span style="font-family:'Noto Serif JP',serif">${word.game.tokens.join('　▸　')}</span>`;
+}
+
+function resetGame() {
+  state.answerTokens = [];
+  state.selectedTokenIdx = [];
+  state.shuffledTokens = [...DB[state.gameFromTema].words[state.gameWordIdx].game.tokens].sort(() => Math.random() - .5);
+  renderTokenPool();
+  const slot = document.getElementById('answerSlot');
+  if (slot) { slot.classList.remove('has-tokens','correct','wrong'); }
+  const placeholder = document.getElementById('slotPlaceholder');
+  if (placeholder) placeholder.style.display = 'block';
+  slot.querySelectorAll('.token-chip').forEach(c => c.remove());
+  const fb = document.getElementById('gameFeedback');
+  if (fb) { fb.className = 'game-feedback'; fb.textContent = ''; }
+}
+
+function updateScore() {
+  const sc = document.getElementById('sc');
+  const sw = document.getElementById('sw');
+  if (sc) sc.textContent = state.gameScore.correct;
+  if (sw) sw.textContent = state.gameScore.wrong;
+}
+
+function returnFromGame() {
+  state.currentTema = state.gameFromTema;
+  state.currentWordIdx = state.gameWordIdx;
+  renderDetail();
+  showPage('detail');
+}
+
+// ════════════════════════════════════════
+//  INIT
+// ════════════════════════════════════════
+buildHome();
+
+// Handle URL param for direct flashcard link: ?tema=shokuji&id=0
+(function() {
+  const params = new URLSearchParams(window.location.search);
+  const tema = params.get('tema');
+  const id = parseInt(params.get('id') || '0');
+  if (tema && DB[tema]) {
+    state.currentTema = tema;
+    state.currentWordIdx = Math.min(id, DB[tema].words.length-1);
+    renderDetail();
+    showPage('detail');
+  }
+})();
+</script>
+</body>
+</html>
